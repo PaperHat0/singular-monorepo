@@ -1,0 +1,37 @@
+package usecases
+
+import (
+	"context"
+
+	"github.com/thalessathler/singular-monorepo/src/entity"
+)
+
+type BillingRepository interface {
+	Create(ctx context.Context, billing *entity.Billing) error
+	FindByUserID(ctx context.Context, id string) (*entity.Billing, error)
+	AddSession(ctx context.Context, id string, session *entity.Session) error
+}
+
+type BillingUseCase interface{}
+
+type PatientRepository interface {
+	Create(ctx context.Context, patient *entity.Patient) error
+	FindByID(ctx context.Context, id string) (*entity.Patient, error)
+}
+
+type PatientUseCase interface {
+	CreatePatient(ctx context.Context, name, email, phone string) error
+}
+
+type PsiRepository interface {
+	Create(ctx context.Context, psi *entity.Psi) error
+	FindAll(ctx context.Context) ([]*entity.Psi, error)
+}
+
+type PsiUseCase interface {
+	CreatePsi(
+		ctx context.Context,
+		name, phone, registrationNumber, email, paymentNumber string,
+	) error
+	GetAll(ctx context.Context) ([]*entity.Psi, error)
+}
