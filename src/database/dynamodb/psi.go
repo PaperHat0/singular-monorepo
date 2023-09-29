@@ -79,3 +79,35 @@ func (p *psiRepoDinamoDB) FindAll(ctx context.Context) ([]*entity.Psi, error) {
 	}
 	return psis, nil
 }
+
+func (p *psiRepoDinamoDB) FindByEmail(ctx context.Context, email string) (*entity.Psi, error) {
+	input := &dynamodb.QueryInput{
+		TableName:              aws.String(psiTableName),
+		IndexName:              aws.String("email-index"),
+		KeyConditionExpression: aws.String("email = :email"),
+		ExpressionAttributeValues: map[string]*dynamodb.AttributeValue{
+			":email": {
+				S: aws.String(email), // Replace with the email you want to query
+			},
+		},
+	}
+	result, err := p.dynamodb.Query(input)
+	if err != nil {
+		return nil, err
+	}
+
+	psi := &PsiDTO{}
+	err = dynamodbattribute.UnmarshalMap(result.Items[0], psi)
+	if err != nil {
+		return nil, err
+	}
+
+	return &entity.Psi{
+		ID:                 psi.ID,
+		Name:               psi.Name,
+		Phone:              psi.Phone,
+		Email:              psi.Email,
+		RegistrationNumber: psi.RegistrationNumber,
+		PaymentNumber:      psi.PaymentNumber,
+	}, nil
+}

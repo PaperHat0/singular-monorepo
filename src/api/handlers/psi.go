@@ -42,8 +42,23 @@ func (p *PsiHandler) GetAll(c *gin.Context) {
 	c.JSON(http.StatusOK, psis)
 }
 
+func (p *PsiHandler) GetOne(c *gin.Context) {
+	email := c.Query("email")
+	if email == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "email is required"})
+		return
+	}
+	psi, err := p.useCase.GetPsiByEmail(c, email)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, psi)
+}
+
 func SetupPsiHandler(r *gin.Engine, useCase usecases.PsiUseCase) {
 	handler := &PsiHandler{useCase: useCase}
 	r.POST("/psi", handler.Create)
-	r.GET("/psi", handler.GetAll)
+	r.GET("/psi/all", handler.GetAll)
+	r.GET("/psi", handler.GetOne)
 }

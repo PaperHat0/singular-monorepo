@@ -29,3 +29,7 @@ func (p *PsiService) CreatePsi(
 func (p *PsiService) GetAll(ctx context.Context) ([]*entity.Psi, error) {
 	return p.repo.FindAll(ctx)
 }
+
+func (p *PsiService) GetPsiByEmail(ctx context.Context, email string) (*entity.Psi, error) {
+	return p.repo.FindByEmail(ctx, email)
+}

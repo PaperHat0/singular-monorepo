@@ -12,8 +12,7 @@ import (
 	"github.com/thalessathler/singular-monorepo/src/api/handlers"
 	"github.com/thalessathler/singular-monorepo/src/api/middlewares"
 	"github.com/thalessathler/singular-monorepo/src/database/dynamodb"
-	"github.com/thalessathler/singular-monorepo/src/usecases/patient"
-	"github.com/thalessathler/singular-monorepo/src/usecases/psi"
+	"github.com/thalessathler/singular-monorepo/src/usecases"
 )
 
 var ginLambda *ginadapter.GinLambda
@@ -32,11 +31,11 @@ func init() {
 
 	psiRepo := dynamodb.NewPsiRepoDinamoDB(dynamoDB)
 
-	psiService := psi.NewPsiService(psiRepo)
+	psiService := usecases.NewPsiService(psiRepo)
 
 	patientsRepo := dynamodb.NewPatientRepoDynamoDB(dynamoDB)
 
-	patientService := patient.NewPatientService(patientsRepo)
+	patientService := usecases.NewPatientService(patientsRepo)
 
 	r.Use(middlewares.CORSMiddleware())
 

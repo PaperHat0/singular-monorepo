@@ -26,6 +26,7 @@ type PatientUseCase interface {
 type PsiRepository interface {
 	Create(ctx context.Context, psi *entity.Psi) error
 	FindAll(ctx context.Context) ([]*entity.Psi, error)
+	FindByEmail(ctx context.Context, email string) (*entity.Psi, error)
 }
 
 type PsiUseCase interface {
@@ -34,4 +35,5 @@ type PsiUseCase interface {
 		name, phone, registrationNumber, email, paymentNumber string,
 	) error
 	GetAll(ctx context.Context) ([]*entity.Psi, error)
+	GetPsiByEmail(ctx context.Context, email string) (*entity.Psi, error)
 }

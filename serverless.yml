@@ -50,6 +50,7 @@ provider:
           Action:
             - "dynamodb:Scan"
             - "dynamodb:PutItem"
+            - "dynamodb:Query"
           Resource:
             - !GetAtt PsychologistsTable.Arn
             - !GetAtt PatientsTable.Arn
@@ -65,6 +66,10 @@ functions:
     events:
       - http:
           path: /psi
+          method: get
+          cors: true
+      - http:
+          path: /psi/all
           method: get
           cors: true
       - http:
@@ -87,12 +92,24 @@ resources:
         AttributeDefinitions:
           - AttributeName: id
             AttributeType: S
+          - AttributeName: email
+            AttributeType: S
         KeySchema:
           - AttributeName: id
             KeyType: HASH
         ProvisionedThroughput:
           ReadCapacityUnits: 1
           WriteCapacityUnits: 1
+        GlobalSecondaryIndexes:
+          - IndexName: email-index
+            KeySchema:
+              - AttributeName: email
+                KeyType: HASH
+            Projection:
+              ProjectionType: ALL
+            ProvisionedThroughput:
+              ReadCapacityUnits: 1
+              WriteCapacityUnits: 1
 
     PatientsTable:
       Type: AWS::DynamoDB::Table
