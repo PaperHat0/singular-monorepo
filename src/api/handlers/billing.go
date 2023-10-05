@@ -20,6 +20,7 @@ type BillingDTO struct {
 	Price             float64 `json:"price"`
 	PaymentDate       string  `json:"payment_date"`
 	FirstSessionDate  string  `json:"first_session_date"`
+	CreatedBy         string  `json:"created_by"`
 }
 
 func (p *BillingHandler) Create(c *gin.Context) {
@@ -28,7 +29,16 @@ func (p *BillingHandler) Create(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	if err := p.useCase.CreateBilling(c, b.PsychologistEmail, b.PatientName, b.PatientPhone, b.PaymentDate, b.FirstSessionDate, b.SessionsNumber, b.Price); err != nil {
+	if err := p.useCase.CreateBilling(c,
+		b.PsychologistEmail,
+		b.PatientName,
+		b.PatientPhone,
+		b.PaymentDate,
+		b.FirstSessionDate,
+		b.CreatedBy,
+		b.SessionsNumber,
+		b.Price); err != nil {
+
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}

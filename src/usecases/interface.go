@@ -13,7 +13,7 @@ type BillingRepository interface {
 type BillingUseCase interface {
 	CreateBilling(
 		ctx context.Context,
-		psiEmail, patientName, patientNumber, paymentDate, firstSessionDate string,
+		psiEmail, patientName, patientNumber, paymentDate, firstSessionDate, createdBy string,
 		sessionsNumber int,
 		price float64,
 	) error
