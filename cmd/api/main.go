@@ -37,11 +37,15 @@ func init() {
 
 	patientService := usecases.NewPatientService(patientsRepo)
 
+	billingRepo := dynamodb.NewBillingRepoDynamoDB(dynamoDB)
+
+	billingService := usecases.NewBillingService(billingRepo)
+
 	r.Use(middlewares.CORSMiddleware())
 
 	handlers.SetupPsiHandler(r, psiService)
 	handlers.SetupPatientHandler(r, patientService)
-
+	handlers.SetupBillingHandler(r, billingService)
 	ginLambda = ginadapter.New(r)
 }
 

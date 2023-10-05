@@ -16,7 +16,7 @@ func NewBillingService(repo BillingRepository) *BillingService {
 
 func (b *BillingService) CreateBilling(
 	ctx context.Context,
-	psiEmail, patientName, patientNumber, paymentDate, firstSessionDate string,
+	psiEmail, patientName, patientNumber, paymentDate, firstSessionDate, createdBy string,
 	sessionsNumber int,
 	price float64,
 ) error {
@@ -26,6 +26,7 @@ func (b *BillingService) CreateBilling(
 		patientNumber,
 		paymentDate,
 		firstSessionDate,
+		createdBy,
 		sessionsNumber,
 		price,
 	)

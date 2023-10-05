@@ -2,6 +2,7 @@ package dynamodb
 
 import (
 	"context"
+	"time"
 
 	"github.com/aws/aws-sdk-go/aws"
 	"github.com/aws/aws-sdk-go/service/dynamodb"
@@ -27,6 +28,9 @@ type BillingDTO struct {
 	Price             float64       `dynamodbav:"price"`
 	PaymentDate       string        `dynamodbav:"payment_date"`
 	Sessions          []SessionsDTO `dynamodbav:"sessions"`
+	CreatedAt         string        `dynamodbav:"created_at"`
+	UpdatedAt         string        `dynamodbav:"updated_at"`
+	CreatedBy         string        `dynamodbav:"created_by"`
 }
 
 type SessionsDTO struct {
@@ -46,6 +50,9 @@ func (p *billingRepoDinamoDB) Create(ctx context.Context, billing *entity.Billin
 		PaymentDate: billing.PaymentDate,
 		Price:       billing.Price,
 		Sessions:    []SessionsDTO{},
+		CreatedBy:   billing.CreatedBy,
+		CreatedAt:   time.Now().Format("02/01/2006 15:04"),
+		UpdatedAt:   time.Now().Format("02/01/2006 15:04"),
 	}
 
 	for _, s := range billing.Sessions {
