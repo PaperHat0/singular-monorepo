@@ -23,10 +23,15 @@ func main() {
 
 	patientService := usecases.NewPatientService(patientRepo)
 
+	billingRepo := dynamodb.NewBillingRepoDynamoDB(dynamoDB)
+
+	billingSvc := usecases.NewBillingService(billingRepo)
+
 	router := gin.Default()
 	router.Use(middlewares.CORSMiddleware())
 
 	handlers.SetupPsiHandler(router, psiService)
 	handlers.SetupPatientHandler(router, patientService)
+	handlers.SetupBillingHandler(router, billingSvc)
 	router.Run(config.Port)
 }

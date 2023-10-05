@@ -80,6 +80,10 @@ functions:
           path: /patients
           method: post
           cors: true
+      - http:
+          path: /billing
+          method: post
+          cors: true
     environment:
       ENV: prod
 
@@ -115,6 +119,20 @@ resources:
       Type: AWS::DynamoDB::Table
       Properties:
         TableName: patients
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
+        ProvisionedThroughput:
+          ReadCapacityUnits: 1
+          WriteCapacityUnits: 1
+
+    BillingsTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: billings
         AttributeDefinitions:
           - AttributeName: id
             AttributeType: S
