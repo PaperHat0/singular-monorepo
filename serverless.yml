@@ -54,6 +54,7 @@ provider:
           Resource:
             - !GetAtt PsychologistsTable.Arn
             - !GetAtt PatientsTable.Arn
+            - !GetAtt BillingsTable.Arn
 
 package:
   patterns:
