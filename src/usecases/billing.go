@@ -14,18 +14,20 @@ func NewBillingService(repo BillingRepository) *BillingService {
 	return &BillingService{repo}
 }
 
-func (b *BillingService) Create(ctx context.Context, billing *entity.Billing) error {
-	return b.repo.Create(ctx, billing)
-}
-
-func (b *BillingService) FindByUserID(ctx context.Context, id string) (*entity.Billing, error) {
-	return b.repo.FindByUserID(ctx, id)
-}
-
-func (b *BillingService) AddSession(
+func (b *BillingService) CreateBilling(
 	ctx context.Context,
-	id string,
-	session *entity.Session,
+	psiEmail, patientName, patientNumber, paymentDate, firstSessionDate string,
+	sessionsNumber int,
+	price float64,
 ) error {
-	return b.repo.AddSession(ctx, id, session)
+	billing := entity.NewBilling(
+		psiEmail,
+		patientName,
+		patientNumber,
+		paymentDate,
+		firstSessionDate,
+		sessionsNumber,
+		price,
+	)
+	return b.repo.Create(ctx, billing)
 }

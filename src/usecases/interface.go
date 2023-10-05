@@ -8,11 +8,16 @@ import (
 
 type BillingRepository interface {
 	Create(ctx context.Context, billing *entity.Billing) error
-	FindByUserID(ctx context.Context, id string) (*entity.Billing, error)
-	AddSession(ctx context.Context, id string, session *entity.Session) error
 }
 
-type BillingUseCase interface{}
+type BillingUseCase interface {
+	CreateBilling(
+		ctx context.Context,
+		psiEmail, patientName, patientNumber, paymentDate, firstSessionDate string,
+		sessionsNumber int,
+		price float64,
+	) error
+}
 
 type PatientRepository interface {
 	Create(ctx context.Context, patient *entity.Patient) error
