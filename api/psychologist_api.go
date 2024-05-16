@@ -54,7 +54,7 @@ func (p *PsychologistAPI) GetAll(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"data": psychologists})
+	c.JSON(http.StatusOK, psychologists)
 }
 
 func (p *PsychologistAPI) RegisterRoutes(r *gin.Engine) {
