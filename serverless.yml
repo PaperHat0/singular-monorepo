@@ -55,6 +55,10 @@ provider:
             - !GetAtt PsychologistsTable.Arn
             - !GetAtt PatientsTable.Arn
             - !GetAtt BillingsTable.Arn
+            - Fn::Join:
+                - "/"
+                - - { "Fn::GetAtt": ["PsychologistsTable", "Arn"] }
+                  - "index/*"
 
 package:
   patterns:
@@ -84,6 +88,10 @@ functions:
       - http:
           path: /billing
           method: post
+          cors: true
+      - http:
+          path: /report
+          method: get
           cors: true
     environment:
       ENV: prod

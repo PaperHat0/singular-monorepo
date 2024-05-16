@@ -1,37 +1,48 @@
 package main
 
 import (
-	"github.com/gin-gonic/gin"
+	"log"
 
-	"github.com/thalessathler/singular-monorepo/src/api/handlers"
-	"github.com/thalessathler/singular-monorepo/src/api/middlewares"
-	"github.com/thalessathler/singular-monorepo/src/database/dynamodb"
-	"github.com/thalessathler/singular-monorepo/src/usecases"
-	"github.com/thalessathler/singular-monorepo/src/utils"
+	"github.com/gin-gonic/gin"
+	"github.com/thalessathler/singular-monorepo/api"
+	"github.com/thalessathler/singular-monorepo/integrations"
+	"github.com/thalessathler/singular-monorepo/usecases"
 )
 
 func main() {
-	config := utils.NewConfig()
+	log.Default()
+	r := gin.Default()
 
-	dynamoDB := dynamodb.InitDB()
+	log.Println("Starting Singular API")
 
-	psiRepo := dynamodb.NewPsiRepoDinamoDB(dynamoDB)
+	db := integrations.MySQLDB{}
 
-	psiService := usecases.NewPsiService(psiRepo)
+	log.Println("initalizing database connection")
+	err := db.Init("test", "test", "localhost:3308", "singular")
+	if err != nil {
+		panic(err)
+	}
+	defer db.Close()
 
-	patientRepo := dynamodb.NewPatientRepoDynamoDB(dynamoDB)
+	stores := db.StartStores()
 
-	patientService := usecases.NewPatientService(patientRepo)
+	psychologistUseCase := usecases.NewPsychologistUseCase(stores.PsychologistStore)
+	customerUseCase := usecases.NewCustomerUseCase(stores.CustomerStore)
+	billingUseCase := usecases.NewBillingUseCase(stores.BillingStore, psychologistUseCase, customerUseCase)
 
-	billingRepo := dynamodb.NewBillingRepoDynamoDB(dynamoDB)
+	apis := []api.API{
+		api.NewPsychologistAPI(psychologistUseCase),
+		api.NewCustomerAPI(customerUseCase),
+		api.NewBillingAPI(billingUseCase),
+	}
 
-	billingSvc := usecases.NewBillingService(billingRepo)
+	for _, api := range apis {
+		api.RegisterRoutes(r)
+	}
 
-	router := gin.Default()
-	router.Use(middlewares.CORSMiddleware())
-
-	handlers.SetupPsiHandler(router, psiService)
-	handlers.SetupPatientHandler(router, patientService)
-	handlers.SetupBillingHandler(router, billingSvc)
-	router.Run(config.Port)
+	err = r.Run(":8081")
+	log.Println("API Running on port 8081")
+	if err != nil {
+		panic(err)
+	}
 }

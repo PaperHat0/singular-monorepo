@@ -2,3 +2,6 @@
 terraform
 bin/
 .serverless
+goose-migration
+.DS_Store
+

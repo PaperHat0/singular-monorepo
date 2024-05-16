@@ -8,11 +8,6 @@ import (
 	"github.com/aws/aws-lambda-go/lambda"
 	ginadapter "github.com/awslabs/aws-lambda-go-api-proxy/gin"
 	"github.com/gin-gonic/gin"
-
-	"github.com/thalessathler/singular-monorepo/src/api/handlers"
-	"github.com/thalessathler/singular-monorepo/src/api/middlewares"
-	"github.com/thalessathler/singular-monorepo/src/database/dynamodb"
-	"github.com/thalessathler/singular-monorepo/src/usecases"
 )
 
 var ginLambda *ginadapter.GinLambda
@@ -26,27 +21,6 @@ func init() {
 			"message": "pong",
 		})
 	})
-
-	dynamoDB := dynamodb.InitDB()
-
-	psiRepo := dynamodb.NewPsiRepoDinamoDB(dynamoDB)
-
-	psiService := usecases.NewPsiService(psiRepo)
-
-	patientsRepo := dynamodb.NewPatientRepoDynamoDB(dynamoDB)
-
-	patientService := usecases.NewPatientService(patientsRepo)
-
-	billingRepo := dynamodb.NewBillingRepoDynamoDB(dynamoDB)
-
-	billingService := usecases.NewBillingService(billingRepo)
-
-	r.Use(middlewares.CORSMiddleware())
-
-	handlers.SetupPsiHandler(r, psiService)
-	handlers.SetupPatientHandler(r, patientService)
-	handlers.SetupBillingHandler(r, billingService)
-	ginLambda = ginadapter.New(r)
 }
 
 func Handler(
