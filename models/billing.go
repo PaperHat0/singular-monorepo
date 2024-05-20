@@ -14,6 +14,9 @@ type Billing struct {
 }
 
 func (b *Billing) GetPsychologist() *Psychologist {
+	if len(b.Sessions) == 0 {
+		return nil
+	}
 	return b.Sessions[0].Psychologist
 }
 
