@@ -13,6 +13,7 @@ const (
 
 type Session struct {
 	ID           uuid.UUID     `json:"id"`
+	BillingID    uuid.UUID     `json:"billing_id"`
 	Psychologist *Psychologist `json:"psychologist"`
 	Customer     *Customer     `json:"customer"`
 	Date         time.Time     `json:"date"`

@@ -29,11 +29,13 @@ func main() {
 	psychologistUseCase := usecases.NewPsychologistUseCase(stores.PsychologistStore)
 	customerUseCase := usecases.NewCustomerUseCase(stores.CustomerStore)
 	billingUseCase := usecases.NewBillingUseCase(stores.BillingStore, psychologistUseCase, customerUseCase)
+	sessionUseCase := usecases.NewSessionUseCase(stores.SessionStore)
 
 	apis := []api.API{
 		api.NewPsychologistAPI(psychologistUseCase),
 		api.NewCustomerAPI(customerUseCase),
 		api.NewBillingAPI(billingUseCase),
+		api.NewSessionAPI(sessionUseCase),
 	}
 
 	cors := func() gin.HandlerFunc {

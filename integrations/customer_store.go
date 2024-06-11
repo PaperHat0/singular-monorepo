@@ -18,12 +18,8 @@ type customerData struct {
 }
 
 func (c *customerStore) GetByID(id uuid.UUID) (*models.Customer, error) {
-	tx, err := c.db.Begin()
-	if err != nil {
-		return nil, err
-	}
 	customer := &customerData{}
-	err = tx.QueryRow("SELECT id, name, phone FROM customers WHERE id = ?", id).
+	err := c.db.QueryRow("SELECT id, name, phone FROM customers WHERE id = ?", id).
 		Scan(&customer.ID, &customer.Name, &customer.Phone)
 	if err != nil {
 		return nil, err
@@ -50,11 +46,7 @@ func (c *customerStore) Create(customer *models.Customer) error {
 }
 
 func (c *customerStore) GetAll() ([]*models.Customer, error) {
-	tx, err := c.db.Begin()
-	if err != nil {
-		return nil, err
-	}
-	rows, err := tx.Query("SELECT id, name, phone FROM customers")
+	rows, err := c.db.Query("SELECT id, name, phone FROM customers")
 	if err != nil {
 		return nil, err
 	}

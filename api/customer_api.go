@@ -28,6 +28,8 @@ func (c *CustomerAPI) GetByID(ct *gin.Context) {
 	ct.JSON(http.StatusOK, gin.H{"data": customer})
 }
 
+var a = NewCustomerAPI(nil)
+
 func (c *CustomerAPI) Create(ct *gin.Context) {
 	customerDTO := struct {
 		Name  string `json:"name"`
@@ -51,7 +53,7 @@ func (c *CustomerAPI) GetAll(ct *gin.Context) {
 		ct.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	ct.JSON(http.StatusOK, gin.H{"data": customers})
+	ct.JSON(http.StatusOK, customers)
 }
 
 func (c *CustomerAPI) RegisterRoutes(r *gin.Engine) {
