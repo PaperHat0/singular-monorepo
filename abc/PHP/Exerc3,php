@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit=" return fatorial()">
+        <input type="number" name="n1">
+        <button type="submit">Enviar</button>
+    </form>
+    
+    <?php
+        function fatorial($n1){
+            $r = 1;
+            for($i = $n1; $i > 0;$i--)
+            {
+                $r = $r * $i;
+            }
+            return $r;
+        }
+        if($_GET)
+        {
+            $x = $r;
+            echo("<h3>O fatorial é: $x</h3>");
+        }
+    ?>
+</body>
+</html>

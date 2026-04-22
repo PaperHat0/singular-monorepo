@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulario em HTML5</title>
+         <link href="Estilo.css" rel="stylesheet" type="text/css"/>    
+    </head>
+    <body>
+        <p><strong>Formulário de inscrição do evento</strong></p>
+        <form action="mailto:fulano@gmail.com" method="post">
+            <label>Nome: </label>
+            <input type="text" class="caixa" name="Nome" id="nome" required/> <br/>
+            <label>Sobrenome: </label>
+            <input type="text" class="caixa" name="Sobrenome" id="sobrenome" required> <br/>
+            <label>Endereço de email: </label>
+            <input type="text" class="caixa" name="Email" id="email" required> <br/>
+            <label>Telefone (opicional): </label>
+            <input type="text" class="caixa" name="Telefone" id="telefone" required> <br/>
+            <label>Dias em que pretende comparecer: </label>
+            <div class="checkboxes">
+                <div class="itemcheck">
+                    <input type="checkbox" name="dias" id="dia1" value="Dia 1"> Dia 1
+                </div>
+                <div class="itemcheck">
+                    <input type="checkbox" name="dias" id="dia2" value="Dia 2"> Dia 2
+                </div>
+                <div class="itemcheck">
+                    <input type="checkbox" name="dias" id="dia3" value="Dia 3"> Dia 3 <br/>
+                </div>    
+            </div>
+            <label>Tipo de pagamento: </label>
+            <div class="checkboxes">
+                <div class="itemcheck">
+                    <input type="radio" name="pag" id="pag1" value="C"/> Crédito
+                </div>
+                <div class="itemcheck">
+                    <input type="radio" name="pag" id="pag2" value="D"/> Débito </br>
+                </div>
+            </div>  
+            <input type="submit" value="Enviar" class="bigbotao">
+    </form>
+</body>
+</html>

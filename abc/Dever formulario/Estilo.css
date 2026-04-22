@@ -1,0 +1,60 @@
+    p{
+        color: rgb(0, 69, 114); 
+        font-size: 1.7em;
+        text-align: center;
+        background-color: rgb(80, 255, 80);
+        width: 40.5%;
+        place-items: center;
+        margin: 0 auto;
+        display: grid;
+    }
+    body{
+        background-image: url("https://www.confidencecambio.com.br/wp-content/uploads/2023/06/festivais-internacionais.jpg");
+        background-repeat: no-repeat;
+        background-position: right top;
+        margin-right: 200px;
+        background-attachment: fixed;
+    }
+
+    form{
+        background-color: rgb(80, 255, 80);
+        width: 35%; 
+        margin: 0 auto;
+        display: grid;
+        place-items: center;
+        height: 100vh;
+        font-size: 1.4em;
+        padding: 30px;
+    }
+
+    label{
+        background-color: aliceblue;
+        display:inline-block;
+        padding:5px
+    }
+    .checkboxes {
+        display: flex; 
+        gap: 15px; 
+    }
+
+    .itemcheck {
+        display: flex; 
+        align-items: center; 
+    }
+     
+    .bigbotao {
+        width: 150px; 
+        height: 40px;
+        font-size: 16px;
+        padding: 10px 20px;
+        font-weight: bold;
+    }
+
+    .caixa {
+      width: 300px; 
+      height: 35px;  
+      font-size: 20px; 
+      border: 1px solid #ccc;
+    }
+
+    
